@@ -1,588 +1,936 @@
-/* ---------- Design tokens ---------- */
-:root {
-  --bg: #0b0f17;
-  --bg-elevated: #111827;
-  --surface: #151d2b;
-  --surface-hover: #1a2436;
-  --border: rgba(148, 163, 184, 0.14);
+/* فونت فارسی سایت */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
-  --text: #e5eaf2;
-  --text-muted: #94a3b8;
-
-  --accent: #22a7f0;
-  --accent-strong: #0e8de0;
-  --accent-soft: rgba(34, 167, 240, 0.14);
-
-  --success: #34d399;
-  --error: #f87171;
-
-  --radius: 14px;
-  --radius-sm: 10px;
-  --container: 1100px;
-  --header-h: 68px;
-
-  --shadow: 0 12px 34px rgba(2, 6, 17, 0.55);
-  --transition: 0.25s ease;
-
-  --font-heading: "Sora", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-}
-
-/* ---------- Base ---------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* تنظیمات عمومی */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: #faf9f6;
+    color: #263e35;
+    line-height: 1.8;
+    direction: rtl;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 img {
-  max-width: 100%;
-  display: block;
+    max-width: 100%;
 }
 
-.container {
-  width: min(var(--container), 100% - 2.5rem);
-  margin-inline: auto;
+/* هدر سایت */
+.header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #faf9f6;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eae8e1;
 }
 
-h1, h2, h3 {
-  font-family: var(--font-heading);
-  line-height: 1.2;
-}
-
-.accent {
-  color: var(--accent);
-}
-
-/* ---------- Buttons ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.6rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform var(--transition), background var(--transition),
-    border-color var(--transition), box-shadow var(--transition);
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: #06121d;
-  box-shadow: 0 6px 22px rgba(34, 167, 240, 0.35);
-}
-
-.btn-primary:hover {
-  background: var(--accent-strong);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(34, 167, 240, 0.45);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--text);
-  border-color: rgba(148, 163, 184, 0.35);
-}
-
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.btn-sm {
-  padding: 0.55rem 1.2rem;
-  font-size: 0.85rem;
-}
-
-.btn:focus-visible,
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* ---------- Header ---------- */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(11, 15, 23, 0.82);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 68px;
-}
-
+/* لوگوی سایت */
 .logo {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
+    font-size: 25px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .logo span {
-  color: var(--accent);
+    color: #b17b50;
+    font-size: 22px;
 }
 
-.nav-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  padding: 8px;
-  cursor: pointer;
+/* منوی اصلی */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
 }
 
-.nav-toggle span {
-  width: 22px;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: transform var(--transition), opacity var(--transition);
+.navbar a {
+    font-size: 14px;
+    color: #555b56;
+    transition: 0.3s;
 }
 
-.nav-toggle.is-open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.nav-toggle.is-open span:nth-child(2) {
-  opacity: 0;
-}
-.nav-toggle.is-open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+.navbar a:hover {
+    color: #b17b50;
 }
 
-.site-nav {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.nav-link {
-  padding: 0.5rem 0.95rem;
-  border-radius: 8px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color var(--transition), background var(--transition);
-}
-
-.nav-link:hover {
-  color: var(--text);
-  background: var(--surface-hover);
-}
-
-.nav-link.is-active {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-/* ---------- Hero ---------- */
+/* بخش معرفی */
 .hero {
-  position: relative;
-  padding: calc(var(--header-h) + 4.5rem) 0 7rem;
-  overflow: hidden;
+    min-height: 650px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 70px;
+    direction: ltr;
 }
 
-.hero-glow {
-  position: absolute;
-  top: -220px;
-  right: -160px;
-  width: 560px;
-  height: 560px;
-  background: radial-gradient(circle, rgba(34, 167, 240, 0.22), transparent 65%);
-  pointer-events: none;
+.hero-visual {
+    width: 50%;
+    max-width: 560px;
+    min-width: 0;
+    direction: ltr;
 }
 
-.hero-inner {
-  position: relative;
-  max-width: 720px;
+.hero-content {
+    width: 50%;
+    min-width: 0;
+    direction: rtl;
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid rgba(34, 167, 240, 0.35);
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 1.4rem;
+.hero-content h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.6;
+    font-weight: 800;
+    margin: 15px 0;
 }
 
-.hero-title {
-  font-size: clamp(2.1rem, 6vw, 3.4rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+.intro {
+    font-size: 18px;
+    font-weight: 600;
 }
 
-.hero-sub {
-  margin-top: 1.2rem;
-  max-width: 540px;
-  font-size: 1.05rem;
-  color: var(--text-muted);
+.description {
+    font-size: 16px;
+    color: #666;
+    line-height: 2;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 2.2rem;
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
 }
 
-/* ---------- Sections ---------- */
-.section {
-  padding: 5.5rem 0;
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background-color: #4d9868;
+    border-radius: 50%;
 }
 
-.section-alt {
-  background: var(--bg-elevated);
-  border-block: 1px solid var(--border);
+.hero-info {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 13px;
 }
 
-.section-head {
-  margin-bottom: 2.6rem;
+/* کارت گرافیکی معرفی */
+.portfolio-card {
+    background-color: #fff;
+    border: 1px solid #e7e5df;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(38, 62, 53, 0.1);
 }
 
-.section-eyebrow {
-  display: block;
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
+.portfolio-top {
+    background-color: #f1f0eb;
+    padding: 13px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #777;
 }
 
-.section-title {
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  font-weight: 700;
+.window-dots {
+    display: flex;
+    gap: 6px;
 }
 
-/* ---------- Skills ---------- */
-.skills-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
+.window-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #b17b50;
 }
 
-.skill-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.6rem;
-  transition: transform var(--transition), border-color var(--transition),
-    background var(--transition), box-shadow var(--transition);
+.window-dots span:nth-child(2) {
+    background-color: #d7b58d;
 }
 
-.skill-card:hover {
-  transform: translateY(-5px);
-  background: var(--surface-hover);
-  border-color: rgba(34, 167, 240, 0.45);
-  box-shadow: var(--shadow);
+.window-dots span:nth-child(3) {
+    background-color: #8caa94;
 }
 
-.skill-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  margin-bottom: 1rem;
+.portfolio-content {
+    padding: 30px;
+    min-height: 260px;
+    background-color: #faf9f6;
 }
 
-.skill-card h3 {
-  font-size: 1.05rem;
-  margin-bottom: 0.45rem;
+.mini-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.skill-card p {
-  font-size: 0.92rem;
-  color: var(--text-muted);
+.mini-header strong {
+    font-size: 22px;
 }
 
-/* ---------- Projects ---------- */
-.projects-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+.mini-header nav {
+    display: flex;
+    gap: 15px;
+    font-size: 10px;
+    color: #777;
+}
+
+.mini-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.mini-text h2 {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.mini-text p {
+    font-size: 12px;
+    color: #777;
+    margin-top: 8px;
+}
+
+.circle-shape {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #263e35, #6d947c);
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(38, 62, 53, 0.2);
+}
+
+/* ترمینال کارت */
+.terminal {
+    background-color: #263e35;
+    padding: 18px 22px;
+    color: #faf9f6;
+    font-size: 13px;
+    border-radius: 12px;
+}
+
+.terminal p {
+    margin: 4px 0;
+}
+
+.terminal-success {
+    color: #a8d5b4;
+}
+
+/* نوار زیر کارت */
+.visual-caption {
+    background-color: #e9eee8;
+    padding: 20px 24px;
+    margin-top: 18px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl;
+}
+
+.visual-caption strong {
+    font-size: 15px;
+}
+
+.visual-caption p {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.terminal-icon {
+    background-color: #263e35;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+/* دکمه‌های معرفی */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: #263e35;
+    color: white;
+    border-color: #263e35;
+}
+
+.btn-primary:hover {
+    background-color: #3b5b4d;
+}
+
+.btn-secondary {
+    background-color: white;
+    border-color: #deded7;
+}
+
+.btn-secondary:hover {
+    border-color: #263e35;
+}
+
+/* بخش مهارت‌ها */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 30px 8%;
+}
+
+.skill-item {
+    background-color: white;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #e7e5df;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.skill-item strong {
+    font-size: 17px;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+    border-color: #b17b50;
+}
+
+.skills-description {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+/* بخش پروژه‌ها */
+.projects {
+    padding: 90px 8%;
+    background-color: #f3f2ed;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-label {
+    color: #b17b50;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.section-header h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.section-header p {
+    font-size: 15px;
+    color: #777;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
 }
 
 .project-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform var(--transition), box-shadow var(--transition),
-    border-color var(--transition);
+    background-color: white;
+    border: 1px solid #e7e5df;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
 }
 
 .project-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(34, 167, 240, 0.45);
-  box-shadow: var(--shadow);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(38, 62, 53, 0.12);
 }
 
-.project-media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-.project-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.project-card:hover .project-media img {
-  transform: scale(1.06);
-}
-
-.project-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(6, 12, 22, 0.62);
-  backdrop-filter: blur(2px);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-
-.project-card:hover .project-overlay,
-.project-card:focus-within .project-overlay {
-  opacity: 1;
-}
-
-.project-overlay .btn {
-  transform: translateY(8px);
-  transition: transform var(--transition), background var(--transition),
-    box-shadow var(--transition);
-}
-
-.project-card:hover .project-overlay .btn {
-  transform: translateY(0);
-}
-
-.project-body {
-  padding: 1.4rem 1.5rem 1.6rem;
-}
-
-.project-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.6rem;
-}
-
-.project-body h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.5rem;
-}
-
-.project-body p {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
-/* ---------- Contact ---------- */
-.contact-form {
-  max-width: 640px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.8rem;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.1rem;
-}
-
-.form-field {
-  margin-bottom: 1.1rem;
-}
-
-.form-field label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 0.45rem;
-}
-
-.form-field input,
-.form-field textarea {
-  width: 100%;
-  padding: 0.8rem 1rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: var(--bg-elevated);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  resize: vertical;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-  color: rgba(148, 163, 184, 0.6);
-}
-
-.form-field input:focus,
-.form-field textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.form-status {
-  margin-top: 0.9rem;
-  font-size: 0.9rem;
-  min-height: 1.3em;
-}
-
-.form-status.is-success {
-  color: var(--success);
-}
-
-.form-status.is-error {
-  color: var(--error);
-}
-
-/* ---------- Footer ---------- */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.6rem 0;
-  text-align: center;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-/* ---------- Reveal on scroll ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .btn,
-  .skill-card,
-  .project-card,
-  .project-media img {
-    transition: none;
-  }
-}
-
-/* ---------- Breakpoints ---------- */
-@media (min-width: 640px) {
-  .form-row {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (min-width: 768px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .skills-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* Mobile navigation */
-@media (max-width: 767px) {
-  .nav-toggle {
+.project-image {
+    height: 190px;
     display: flex;
-  }
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
 
-  .site-nav {
+.project-image > span {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.project-number {
     position: absolute;
-    top: 68px;
-    left: 0;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.khaneno-image {
+    background-color: #e8eee8;
+}
+
+.nobatyar-image {
+    background-color: #e8edf5;
+}
+
+.doctor-image {
+    background-color: #f3eae2;
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-category {
+    font-size: 12px;
+    color: #b17b50;
+    font-weight: 700;
+}
+
+.project-info h3 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.project-info p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.project-tags span {
+    padding: 6px 12px;
+    background-color: #f3f2ed;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.project-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.project-link:hover {
+    color: #b17b50;
+}
+
+/* بخش مسیر من */
+.journey {
+    padding: 100px 8%;
+}
+
+.journey-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.journey-intro {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.journey-intro h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.journey-intro p {
+    color: #777;
+}
+
+.journey-list {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+}
+
+.journey-list::before {
+    content: "";
+    position: absolute;
     right: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background-color: #b17b50;
+}
+
+.journey-item {
+    position: relative;
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.journey-item::before {
+    content: "";
+    position: absolute;
+    right: -9px;
+    top: 30px;
+    width: 15px;
+    height: 15px;
+    background-color: #b17b50;
+    border: 3px solid #faf9f6;
+    border-radius: 50%;
+}
+
+.journey-item:hover {
+    transform: translateY(-5px);
+}
+
+.journey-date {
+    display: inline-block;
+    color: #b17b50;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.journey-item h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.journey-item p {
+    color: #666;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* بخش ارتباط با من */
+.contact {
+    padding: 100px 8%;
+    background-color: #faf9f6;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.contact-header span {
+    color: #934403;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.contact-header h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.contact-header p {
+    color: #777;
+    font-size: 16px;
+}
+
+.contact-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 50px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.contact-container img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.contact-container::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    pointer-events: none;
+}
+
+.contact-image-text {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: white;
+    z-index: 2;
+}
+
+.contact-image-text h3 {
+    font-size: 24px;
+}
+
+.contact-image-text p {
+    font-size: 14px;
+}
+
+.contact-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 30px;
+}
+
+.contact-label {
+    display: inline-block;
+    color: #ba5705;
+    background-color: rgba(177, 123, 80, 0.1);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.contact-content h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.contact-content > p {
+    color: #777;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+/* کارت مشاوره */
+.consultation-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.consultation-card h4 {
+    display: inline-block;
+    background-color: #07b575;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.consultation-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.phone-details summary {
+    display: inline-block;
+    background-color: #f16a4f;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    list-style: none;
+}
+
+.phone-number {
+    display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    padding: 1rem 1.25rem 1.25rem;
-    background: rgba(11, 15, 23, 0.97);
-    border-bottom: 1px solid var(--border);
-    transform: translateY(-10px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity var(--transition), transform var(--transition),
-      visibility var(--transition);
-  }
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #faf9f6;
+    border-radius: 12px;
+}
 
-  .site-nav.is-open {
-    transform: translateY(0);
-    opacity: 1;
-    visibility: visible;
-  }
+.phone-number span {
+    font-size: 20px;
+    font-weight: 800;
+    direction: ltr;
+}
 
-  .nav-link {
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
-  }
+.phone-number a {
+    background-color: #b17b50;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* ================================= */
+/* ریسپانسیو تبلت */
+/* ================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .hero {
+        gap: 35px;
+        padding: 60px 5%;
+    }
+
+    .header {
+        padding: 18px 5%;
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-content {
+        padding: 20px;
+    }
+
+    .circle-shape {
+        width: 75px;
+        height: 75px;
+    }
+
+    .mini-text h2 {
+        font-size: 22px;
+    }
+}
+
+/* ================================= */
+/* ریسپانسیو موبایل */
+/* ================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* هدر موبایل */
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 4%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 16px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    /* معرفی موبایل */
+    .hero {
+        flex-direction: column-reverse;
+        padding: 35px 5%;
+        gap: 35px;
+        min-height: auto;
+    }
+
+    .hero-content,
+    .hero-visual {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        line-height: 1.6;
+    }
+
+    .availability,
+    .hero-buttons,
+    .hero-info {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    /* کارت گرافیکی موبایل */
+    .portfolio-content {
+        padding: 20px;
+        min-height: auto;
+    }
+
+    .mini-main {
+        margin-top: 25px;
+    }
+
+    .mini-header nav {
+        gap: 8px;
+    }
+
+    .circle-shape {
+        width: 65px;
+        height: 65px;
+    }
+
+    .mini-text h2 {
+        font-size: 20px;
+    }
+
+    /* مهارت‌ها */
+    .skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 25px 5%;
+    }
+
+    /* پروژه‌ها */
+    .projects {
+        padding: 50px 5%;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* مسیر من */
+    .journey {
+        padding: 60px 5%;
+    }
+
+    .journey-item {
+        padding: 20px;
+    }
+
+    .journey-item h3 {
+        font-size: 17px;
+    }
+
+    /* ارتباط با من */
+    .contact {
+        padding: 60px 5%;
+    }
+
+    .contact-content {
+        padding: 15px 0;
+    }
+
+    .contact-container img {
+        height: 350px;
+    }
+
+    .consultation-card {
+        padding: 20px;
+    }
+
+    .section-header h2,
+    .journey-intro h2,
+    .contact-header h2 {
+        font-size: 25px;
+    }
+}
+
+/* موبایل‌های کوچک */
+@media screen and (max-width: 380px) {
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .navbar {
+        gap: 8px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .mini-header nav {
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .circle-shape {
+        width: 45px;
+        height: 45px;
+    }
+
+    .mini-text h2 {
+        font-size: 17px;
+    }
+
+    .btn {
+        padding: 10px 14px;
+    }
 }
